@@ -27,6 +27,11 @@ class AuthProvider extends ChangeNotifier {
   bool isLoading = false;
   String? errorMessage;
 
+  clearError() {
+    errorMessage = null;
+    notifyListeners();
+  }
+
   clearControllers() {
     emailController.clear();
     passwordController.clear();

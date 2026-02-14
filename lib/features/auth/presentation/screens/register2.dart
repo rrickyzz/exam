@@ -1,5 +1,6 @@
 import 'package:exam/core/design_system/app_textfield.dart';
 import 'package:exam/core/design_system/appbutton.dart';
+import 'package:exam/core/theme/app_colors.dart';
 import 'package:exam/core/theme/app_dimensions.dart';
 import 'package:exam/core/utils/validator.dart';
 import 'package:exam/features/auth/presentation/providers/auth_provider.dart';
@@ -19,31 +20,43 @@ class RegisterScreen2 extends StatefulWidget {
 
 class _RegisterScreen2State extends State<RegisterScreen2> {
   final _formKey = GlobalKey<FormState>();
+  late AuthProvider provider;
+  void _authListener() {
+    if (provider.errorMessage != null) {
+      Get.snackbar(
+        "Error",
+        provider.errorMessage!,
+        backgroundColor: AppColors.error,
+        colorText: Colors.white,
+      );
+
+      provider.clearError();
+    }
+  }
 
   @override
   void initState() {
     super.initState();
-    // You can initialize provider controllers here if needed
+    provider = context.read<AuthProvider>();
+
+    provider.addListener(_authListener);
+
+    provider.addListener(() {
+      if (provider.errorMessage != null) {
+        Get.snackbar(
+          "Error",
+          provider.errorMessage!,
+          backgroundColor: AppColors.error,
+          colorText: Colors.white,
+        );
+
+        provider.clearError();
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<AuthProvider>();
-    // ✅ SHOW ERROR SNACKBAR (UI Layer Only)
-    if (provider.errorMessage != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        Get.snackbar(
-          "Error",
-          provider.errorMessage ?? '',
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
-
-        // Clear error after showing it (important!)
-        provider.errorMessage = null;
-      });
-    }
-
     return Stack(
       children: [
         Scaffold(

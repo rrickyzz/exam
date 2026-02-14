@@ -27,20 +27,19 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    // 1️⃣ Create the low-level dependency: http client
+    //  Create the low-level dependency: http client
     final client = http.Client();
-     FlutterSecureStorage secureStorage = const FlutterSecureStorage();
-
-    // 2️⃣ Create remote data source (concrete implementation)
+    FlutterSecureStorage secureStorage = const FlutterSecureStorage();
+    //  Create remote data source
     final remoteDataSource =
         AuthRemoteDataSourceImpl(client: client, baseUrl: 'https://reqres.in');
     final localDataSource = AuthLocalDataSourceImpl(
         secureStorage: secureStorage); // Add local data source
 
-    // 3️⃣ Create repository implementation
+    // Create repository implementation
     final repository = AuthRepositoryImpl(remoteDataSource, localDataSource);
 
-    // 4️⃣ Create use cases
+    //  Create use cases
     final loginUseCase = LoginUseCase(repository);
     final registerUseCase = RegisterUseCase(repository);
 
@@ -50,19 +49,19 @@ class MyApp extends StatelessWidget {
         registerUseCase: registerUseCase,
       ),
       child: GetMaterialApp(
-        initialRoute: '/login',
-        title: 'Flutter Demo',
-        getPages: [
-          GetPage(name: '/login', page: () => const LoginScreen()),
-          GetPage(name: '/register1', page: () => const RegisterScreen1()),
-          GetPage(name: '/register1', page: () => const RegisterScreen1()),
-          GetPage(name: '/register2', page: () => const RegisterScreen2()),
-          GetPage(name: '/otp', page: () => const OtpScreen()),
-          GetPage(name: '/dasboard', page: () => const DashboardScreen()),
-        ],
-        theme: AppTheme.lightTheme,
-        home: const RegisterScreen1(),
-      ),
+          initialRoute: '/login',
+          title: 'Flutter Demo',
+          getPages: [
+            GetPage(name: '/login', page: () => const LoginScreen()),
+            GetPage(name: '/register1', page: () => const RegisterScreen1()),
+            GetPage(name: '/register1', page: () => const RegisterScreen1()),
+            GetPage(name: '/register2', page: () => const RegisterScreen2()),
+            GetPage(name: '/otp', page: () => const OtpScreen()),
+            GetPage(name: '/', page: () => const DashboardScreen()),
+          ],
+          theme: AppTheme.lightTheme,
+          // home: const RegisterScreen1(),
+          home: const DashboardScreen()),
     );
   }
 }

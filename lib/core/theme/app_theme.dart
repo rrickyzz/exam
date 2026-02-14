@@ -42,6 +42,34 @@ class AppTheme {
     color: AppColors.error,
   );
   static ThemeData lightTheme = ThemeData(
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      unselectedLabelStyle: GoogleFonts.poppins(
+        fontSize: 10,
+        fontWeight: FontWeight.w400,
+        color: const Color(0XFFCBD5E1),
+      ),
+      selectedLabelStyle: GoogleFonts.poppins(
+        fontSize: 10,
+        fontWeight: FontWeight.w400,
+        color: AppColors.primaryVariant,
+      ),
+    ),
+    tabBarTheme: TabBarThemeData(
+      
+      dividerHeight: 0,
+      indicatorSize: TabBarIndicatorSize.tab,
+      indicatorColor: AppColors.primaryVariant,
+      labelStyle: GoogleFonts.poppins(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: AppColors.primaryVariant,
+      ),
+      unselectedLabelStyle: GoogleFonts.poppins(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: const Color(0XFF64748B),
+      ),
+    ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         side: const BorderSide(color: AppColors.primary),
@@ -70,10 +98,13 @@ class AppTheme {
       ),
     ),
     textTheme: GoogleFonts.poppinsTextTheme().copyWith(
+
+      
         headlineLarge: GoogleFonts.poppins(
           fontSize: 24,
           fontWeight: FontWeight.bold,
         ),
+      
         titleSmall: GoogleFonts.poppins(
           fontSize: 16,
           color: AppColors.primaryVariant,
@@ -89,6 +120,7 @@ class AppTheme {
           color: const Color(0XFF64748B),
           fontWeight: FontWeight.w400,
         ),
+       
         headlineMedium: GoogleFonts.poppins(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -126,6 +158,7 @@ class AppTheme {
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
+      fillColor: const Color(0XFFF1F5F9),
       suffixIconColor: const Color(0XFFCBD5E1),
       labelStyle: GoogleFonts.poppins(
         fontSize: 16,

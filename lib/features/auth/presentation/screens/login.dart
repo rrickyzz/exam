@@ -1,5 +1,6 @@
 import 'package:exam/core/design_system/app_textfield.dart';
 import 'package:exam/core/design_system/appbutton.dart';
+import 'package:exam/core/theme/app_colors.dart';
 import 'package:exam/core/theme/app_dimensions.dart';
 import 'package:exam/core/utils/validator.dart';
 import 'package:exam/features/auth/presentation/providers/auth_provider.dart';
@@ -18,6 +19,29 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
+  late AuthProvider provider;
+
+  void _authListener() {
+    if (provider.errorMessage != null) {
+      Get.snackbar(
+        "Error",
+        provider.errorMessage!,
+        backgroundColor: AppColors.error,
+        colorText: Colors.white,
+      );
+
+      provider.clearError();
+    }
+  }
+
+  @override
+
+  void initState() {
+    provider = context.read<AuthProvider>();
+
+    provider.addListener(_authListener);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
